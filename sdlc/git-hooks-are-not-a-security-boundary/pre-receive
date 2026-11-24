@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# From "Git hooks are not a security boundary: enforce policy on the server": https://sharing-experience.com/en/knowledge-base/sdlc/codebase/git-hooks-are-not-a-security-boundary
+# Server-side: reject direct pushes to protected branches. Runs for every push,
+# so it also catches a branch that was merged locally and pushed.
+set -euo pipefail
+
+protected='^refs/heads/(main|master|release/.*)$'
+
+while read -r oldrev newrev refname; do
+  if [[ "$refname" =~ $protected ]]; then
+    # allow the branch to be created/updated only by the CI service account
+    if [[ "${USER:-}" != "ci" ]]; then
+      echo "Direct pushes to $refname are not allowed. Open a pull request." >&2
+      exit 1
+    fi
+  fi
+done

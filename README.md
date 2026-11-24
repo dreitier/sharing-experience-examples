@@ -18,6 +18,7 @@ Every push is checked with yamllint, shellcheck and kubeconform. That catches br
 
 ## Software Development Lifecycle
 
+- [Git hooks are not a security boundary: enforce policy on the server](sdlc/git-hooks-are-not-a-security-boundary) ([article](https://sharing-experience.com/en/knowledge-base/sdlc/codebase/git-hooks-are-not-a-security-boundary))
 - [Conditional includes in .git/config files](sdlc/conditional-includes-in-git-config-files) ([article](https://sharing-experience.com/en/knowledge-base/sdlc/codebase/conditional-includes-in-git-config-files))
 - [Setting up Bitbucket Cloud webhooks to trigger builds in Jenkins](sdlc/using-bitbucket-webhooks-with-jenkins) ([article](https://sharing-experience.com/en/knowledge-base/sdlc/continuous-integration-delivery/using-bitbucket-webhooks-with-jenkins))
 - [Notifying Microsoft Teams with GitHub Actions](sdlc/notifying-microsoft-teams-with-github-actions) ([article](https://sharing-experience.com/en/knowledge-base/sdlc/continuous-integration-delivery/notifying-microsoft-teams-with-github-actions))
